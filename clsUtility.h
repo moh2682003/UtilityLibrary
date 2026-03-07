@@ -157,23 +157,24 @@ public:
 	enum enCharType { SmallLetter = 1, CaptialLetter = 2, SpicalCharcter = 3, Digit = 4, MixChar = 5 };
 
 	static char RandomCharacters(enCharType C)
+{
+
+	if (C == MixChar)
+		C = enCharType((RandomNumber(1, 3)));
+	switch (C)
 	{
-		switch (C)
-		{
-		case enCharType::SmallLetter:
-			return char(RandomNumber(97, 122));
-		case enCharType::CaptialLetter:
-			return char(RandomNumber(65, 90));
-		case enCharType::SpicalCharcter:
-			return char(RandomNumber(33, 47));
-		case enCharType::Digit:
-			return char(RandomNumber(48, 57));
-		case enCharType::MixChar:
-			return char(RandomNumber(33, 122));
-		default:
-			return C;
-		}
+	case enCharType::SmallLetter:
+		return char(RandomNumber(97, 122));
+	case enCharType::CaptialLetter:
+		return char(RandomNumber(65, 90));
+	case enCharType::SpicalCharcter:
+		return char(RandomNumber(33, 47));
+	case enCharType::Digit:
+		return char(RandomNumber(48, 57));
+	default:
+		return C;
 	}
+}
 
 	static void RandomArrArr(int arr[], int length)
 	{
